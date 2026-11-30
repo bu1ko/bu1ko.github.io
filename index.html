@@ -31,8 +31,6 @@
       padding: 0 24px;
     }
     .profile {
-      position: sticky;
-      top: 0;
       align-self: start;
       text-align: center;
       padding-top: 50px;
@@ -113,6 +111,16 @@
       font-size: 12px;
     }
 
+    @media screen {
+      .profile {
+        position: fixed;
+        top: 0;
+        left: max(24px, calc((100% - 1012px) / 2));
+        width: 230px;
+      }
+      main { grid-column: 2; }
+    }
+
     @media print {
       .page-layout { display: block; }
       .profile { position: static; }
@@ -134,7 +142,7 @@
       </div>
     </header>
 
-    <main aria-label="Academic profile sections">
+    <main tabindex="0" aria-label="Academic profile sections">
       <section id="about">
         <div class="section-head">
           <h2>About Me</h2>
