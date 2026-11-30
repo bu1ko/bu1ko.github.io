@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Yiyue Wang - Electrical Engineering graduate student and battery research student.">
   <title>Yiyue Wang | Biography</title>
   <style>
@@ -14,36 +13,30 @@
       --soft: #f5f6f7;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
     body {
       margin: 0;
       background: #fff;
       color: var(--text);
-      font: 15px/1.65 Arial, Helvetica, sans-serif;
+      font: 15px/1.55 "Times New Roman", Times, serif;
     }
     a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    nav {
+    .page-layout {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 54px;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .profile {
       position: sticky;
       top: 0;
-      z-index: 10;
-      display: flex;
-      justify-content: center;
-      gap: 30px;
-      padding: 17px 20px;
-      overflow-x: auto;
-      white-space: nowrap;
-      background: rgba(255,255,255,.96);
-      border-bottom: 1px solid var(--line);
-    }
-    nav a { color: #5d6269; font-size: 13px; }
-
-    .profile {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 32px 24px 26px;
+      align-self: start;
       text-align: center;
+      padding-top: 50px;
+      line-height: 1.5;
     }
     .profile-photo {
       display: block;
@@ -51,61 +44,57 @@
       object-position: center;
       width: 126px;
       height: 126px;
-      margin: 0 auto 12px;
+      margin: 0 auto 21px;
       border-radius: 50%;
       border: 4px solid var(--soft);
       background: #e8edf1;
       color: #315f83;
-      font-size: 34px;
-      font-weight: bold;
+      font-size: 15px;
+      font-weight: normal;
     }
-    .profile h1 { margin: 0; font-size: 28px; line-height: 1.3; }
-    .profile .school { margin: 6px 0 0; color: var(--muted); }
-    .profile .role { margin: 2px 0 22px; color: var(--muted); }
-    .profile-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px 20px;
-      font-size: 14px;
+    .profile h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #17365d;
     }
-    .profile-links a { color: #4d535a; }
+    .profile .school { margin: 10px 0 0; font-size: 16px; color: #414950; }
+    .profile .role { margin: 7px 0 24px; line-height: 1.55; text-wrap: balance; font-size: 14px; color: var(--muted); }
+    .profile-links { display: flex; justify-content: center; align-items: center; gap: 20px; }
+    .profile-links img { display: block; }
+    .profile-links span { opacity: .5; }
+    .interest-list { margin: 0; padding-left: 20px; list-style-type: disc; }
+    .interest-list li + li { margin-top: 4px; }
 
-    main { width: min(960px, calc(100% - 40px)); margin: 0 auto 55px; }
-    section {
-      display: grid;
-      grid-template-columns: 210px minmax(0, 1fr);
-      gap: 26px;
-      padding: 24px 0;
-      border-top: 1px solid var(--line);
+    main {
+      min-width: 0;
+      padding: 36px 8px 40px 0;
     }
-    .section-head {
-      margin: 0;text-align: right; 
-    }
-    h2 { margin: 0; font-size: 22px; line-height: 1.3; }
-    .section-body { margin-left: 0; }
+    section { padding: 22px 0; border-top: 1px solid var(--line); }
+    main > section:first-child { padding-top: 0; border-top: 0; }
+    .section-head { margin-bottom: 12px; }
+    h2 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; color: #17365d; }
     .section-body > :first-child { margin-top: 0; }
     .section-body p { margin: 0 0 10px; }
 
     .entry {
       display: grid;
-      grid-template-columns: 122px 1fr;
+      grid-template-columns: 122px minmax(0, 1fr);
       gap: 22px;
       padding: 8px 0;
     }
-    .date { color: var(--muted); font-size: 13px; font-style: italic; }
+    .date { color: var(--muted); font-size: 13px; }
     .entry p { margin: 0; }
-    .entry strong { font-weight: 600; }
+    strong { font-size: 1.06em; font-weight: normal; color: #20252a; }
     .entry ul { margin: 4px 0 0; padding-left: 20px; }
     .entry li { margin: 2px 0; }
 
     .skill-list { margin: 0; padding: 0; list-style: none; }
     .skill-list li { margin: 0 0 6px; }
-    .skill-list strong { font-weight: 600; }
 
     .project-list { margin: 0; padding: 0; list-style: none; }
     .project-list li { margin: 0 0 13px; }
-    .project-list strong { font-weight: 600; }
     .tag {
       display: inline-block;
       margin-left: 6px;
@@ -113,130 +102,136 @@
       color: #666c73;
       background: var(--soft);
       border-radius: 3px;
-      font-size: 11px;
+      font-size: 13px;
       vertical-align: 1px;
     }
     footer {
       padding-top: 18px;
       border-top: 1px solid var(--line);
-      color: #92969b;
+      color: #687079;
       text-align: center;
       font-size: 12px;
     }
 
-    @media (max-width: 640px) {
-      nav { justify-content: flex-start; gap: 24px; }
-      .profile { padding-top: 26px; }
-      section { display: block; }
-      .section-head { margin-bottom: 12px;  text-align: left; }
-      .section-body { margin-left: 0; }
-      .entry { grid-template-columns: 1fr; gap: 2px; padding: 7px 0; }
+    @media print {
+      .page-layout { display: block; }
+      .profile { position: static; }
     }
   </style>
 </head>
 <body>
-  <nav aria-label="Main navigation">
-    <span class="brand">Yiyue Wang</span>
-    <a href="#about">About</a>
-    <a href="#education">Education</a>
-    <a href="#news">News</a>
-    <a href="#publications">Publications</a>
-    <a href="#honors">Honors</a>
-  </nav>
+  <div class="page-layout">
+    <header class="profile">
+      <img class="profile-photo" src="avatar.jpg" alt="White duck swimming in green water" width="126" height="126">
+      <h1>Yiyue Wang</h1>
+      <p class="school">University of Michigan</p>
+      <p class="role">M.S. Student in Electrical and Computer Engineering<br>Power and Energy</p>
+      <div class="profile-links">
+        <a href="mailto:yiyuew@umich.edu" title="Email"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/envelope.svg" alt="Email" width="20" height="20"></a>
+        <a href="https://github.com/bu1ko" title="GitHub"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/github.svg" alt="GitHub" width="20" height="20"></a>
+        <span title="LinkedIn"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/linkedin.svg" alt="LinkedIn" width="20" height="20"></span>
+        <span title="CV"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/file-earmark-person.svg" alt="CV" width="20" height="20"></span>
+      </div>
+    </header>
 
-  <header class="profile">
-    <img class="profile-photo" src="avatar.jpg" alt="White duck swimming in green water" width="126" height="126">
-    <h1>Yiyue Wang</h1>
-    <p class="school">University of Michigan</p>
-    <p class="role">M.S. Student in Electrical and Computer Engineering · Power and Energy</p>
-    <div class="profile-links">
-      <a href="mailto:yiyuew@umich.edu">Email</a>
-      <a href="https://bu1ko.github.io" target="_blank" rel="noreferrer">Personal Website</a>
-      <span>Ann Arbor, Michigan</span>
-    </div>
-  </header>
+    <main aria-label="Academic profile sections">
+      <section id="about">
+        <div class="section-head">
+          <h2>About Me</h2>
+        </div>
+        <div class="section-body">
+          <p>I am a first-year master’s student in Electrical and Computer Engineering at the University of Michigan, Ann Arbor, specializing in power and energy.</p>
+          <p>Before coming to Michigan, I earned dual bachelor’s degrees in Electrical Engineering and Automation and in Mathematics and Physics from Tsinghua University.</p>
+          <p>My research interests span battery management, energy storage, and power systems. I am particularly interested in combining physics-based models with data-driven methods to understand how batteries age and estimate their health in service. At the system level, I am interested in how battery health can inform the operation and control of grid-connected storage.</p>
+        </div>
+      </section>
 
-  <main>
-    <section id="about">
-      <div class="section-head">
-        <h2>About Me</h2>
-      </div>
-      <div class="section-body">
-        <p>Hello! I am <strong>Yiyue Wang</strong>, an M.S. student in Electrical and Computer Engineering at the University of Michigan, specializing in power and energy.</p>
-        <p>My interests include battery aging, state-of-health prediction, thermal management, electrochemical impedance analysis, dynamically reconfigurable battery systems, and data-driven modeling for energy systems.</p>
-      </div>
-    </section>
+      <section id="research-interests">
+        <div class="section-head">
+          <h2>Research Interests</h2>
+        </div>
+        <div class="section-body">
+          <ul class="interest-list">
+            <li>Battery diagnostics and state-of-health estimation from field measurements</li>
+            <li>Electrochemical modeling and impedance analysis of battery degradation</li>
+            <li>Data-driven methods for tracking battery aging</li>
+            <li>Battery thermal management</li>
+            <li>Grid integration of energy storage systems</li>
+          </ul>
+        </div>
+      </section>
 
-    <section id="education">
-      <div class="section-head">
-        <h2>Education</h2>
-      </div>
-      <div class="section-body">
-        <div class="entry">
-          <span class="date">Aug 2026 – Present</span>
-          <p><strong>M.S. in Electrical and Computer Engineering</strong><br>University of Michigan, Power and Energy track<br>Ann Arbor, Michigan</p>
+      <section id="education">
+        <div class="section-head">
+          <h2>Education</h2>
         </div>
-        <div class="entry">
-          <span class="date">Sep 2022 – Jun 2026</span>
-          <p><strong>B.Eng. in Electrical Engineering and Automation</strong><br><strong>B.S. in Mathematics and Physics</strong><br>Tsinghua University, Beijing, China</p>
+        <div class="section-body">
+          <div class="entry">
+            <span class="date">Aug 2026 – Present</span>
+            <p><strong>M.S. in Electrical and Computer Engineering</strong><br>University of Michigan, Power and Energy track<br>Ann Arbor, Michigan</p>
+          </div>
+          <div class="entry">
+            <span class="date">Sep 2022 – Jun 2026</span>
+            <p><strong>B.Eng. in Electrical Engineering and Automation</strong><br><strong>B.S. in Mathematics and Physics</strong><br>Tsinghua University, Beijing, China</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="news">
-      <div class="section-head">
-        <h2>Recent News</h2>
-      </div>
-      <div class="section-body">
-        <!-- <div class="entry">
-          <span class="date">Aug 2026 – Present</span>
-          <p><strong>Research Assistant</strong></p>
+      <section id="news">
+        <div class="section-head">
+          <h2>Recent News</h2>
         </div>
-        <div class="entry">
-          <span class="date">Oct 2025 – May 2026</span>
-          <p><strong>Undergraduate Thesis Student</strong></p>
+        <div class="section-body">
+          <!-- <div class="entry">
+            <span class="date">Aug 2026 – Present</span>
+            <p><strong>Research Assistant</strong></p>
+          </div>
+          <div class="entry">
+            <span class="date">Oct 2025 – May 2026</span>
+            <p><strong>Undergraduate Thesis Student</strong></p>
+          </div>
+          <div class="entry">
+            <span class="date">Jun 2025 – Sep 2025</span>
+            <p><strong>Summer Research Intern</strong></p>
+          </div>
+          <div class="entry">
+            <span class="date">Feb 2025 – Sep 2025</span>
+            <p><strong>Research Intern</strong></p>
+          </div>
+          <div class="entry">
+            <span class="date">Jun 2024 – Jan 2025</span>
+            <p><strong>Research Intern</strong></p>
+          </div>
+          <div class="entry">
+            <span class="date">Feb 2023 – Jan 2024</span>
+            <p><strong>Student Researcher</strong></p>
+          </div> -->
         </div>
-        <div class="entry">
-          <span class="date">Jun 2025 – Sep 2025</span>
-          <p><strong>Summer Research Intern</strong></p>
-        </div>
-        <div class="entry">
-          <span class="date">Feb 2025 – Sep 2025</span>
-          <p><strong>Research Intern</strong></p>
-        </div>
-        <div class="entry">
-          <span class="date">Jun 2024 – Jan 2025</span>
-          <p><strong>Research Intern</strong></p>
-        </div>
-        <div class="entry">
-          <span class="date">Feb 2023 – Jan 2024</span>
-          <p><strong>Student Researcher</strong></p>
-        </div> -->
-      </div>
-    </section>
+      </section>
 
-    <section id="publications">
-      <div class="section-head">
-        <h2>Publications</h2>
-      </div>
-      <div class="section-body">
-        <ol class="publication-list">
-          <li><strong>Method and Apparatus for Calculating Aging in Dynamically Reconfigurable Battery Systems.</strong> Patent application, Tsinghua University, 2026. <span class="tag">Patent</span></li>
-        </ol>
-      </div>
-    </section>
+      <section id="publications">
+        <div class="section-head">
+          <h2>Publications</h2>
+        </div>
+        <div class="section-body">
+          <ol class="publication-list">
+            <li><strong>Method and Apparatus for Calculating Aging in Dynamically Reconfigurable Battery Systems.</strong> Patent application, Tsinghua University, 2026. <span class="tag">Patent</span></li>
+          </ol>
+        </div>
+      </section>
 
-    <section id="honors">
-      <div class="section-head">
-        <h2>Honors and Awards</h2>
-      </div>
-      <div class="section-body">
-        <!-- <div class="entry"><span class="date">2024</span><p><strong>Comprehensive Scholarship</strong><br>Tsinghua University, Weiyang College</p></div>
-        <div class="entry"><span class="date">2023 &amp; 2024</span><p><strong>Sports Scholarships</strong><br>Tsinghua University</p></div> -->
-      </div>
-    </section> 
+      <section id="honors">
+        <div class="section-head">
+          <h2>Honors and Awards</h2>
+        </div>
+        <div class="section-body">
+          <!-- <div class="entry"><span class="date">2024</span><p><strong>Comprehensive Scholarship</strong><br>Tsinghua University, Weiyang College</p></div>
+          <div class="entry"><span class="date">2023 &amp; 2024</span><p><strong>Sports Scholarships</strong><br>Tsinghua University</p></div> -->
+        </div>
+      </section>
 
-    <footer>Last updated September 2026 · <a href="mailto:yiyuew@umich.edu">yiyuew@umich.edu</a></footer>
-  </main>
+      <footer>Last updated September 2026 · <a href="mailto:yiyuew@umich.edu">yiyuew@umich.edu</a></footer>
+    </main>
+  </div>
 </body>
 </html>
