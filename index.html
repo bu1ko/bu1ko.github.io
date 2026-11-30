@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="description" content="Yiyue Wang - Electrical Engineering graduate student and battery research student.">
   <title>Yiyue Wang | Biography</title>
+  <link id="profile-icon" rel="icon" type="image/png">
   <style>
     :root {
       --text: #30343a;
@@ -240,5 +241,26 @@
       <footer>Last updated September 2026 · <a href="mailto:yiyuew@umich.edu">yiyuew@umich.edu</a></footer>
     </main>
   </div>
+  <script>
+    const portrait = document.querySelector(".profile-photo");
+
+    function updateTabIcon() {
+      const size = 64;
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = size;
+      const pen = canvas.getContext("2d");
+      const side = Math.min(portrait.naturalWidth, portrait.naturalHeight);
+      if (!pen || !side) return;
+      pen.beginPath();
+      pen.arc(size / 2, size / 2, size / 2, 0, 2 * Math.PI);
+      pen.clip();
+      pen.drawImage(portrait, (portrait.naturalWidth - side) / 2,
+        (portrait.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+      document.getElementById("profile-icon").href = canvas.toDataURL("image/png");
+    }
+
+    portrait.addEventListener("load", updateTabIcon, { once: true });
+    if (portrait.complete && portrait.naturalWidth) updateTabIcon();
+  </script>
 </body>
 </html>
